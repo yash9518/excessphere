@@ -1,0 +1,33 @@
+{
+  "name": "execsphere",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Distributed remote code execution platform.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/workspaces.mjs build",
+    "typecheck": "node scripts/workspaces.mjs typecheck",
+    "test": "node scripts/workspaces.mjs test",
+    "dev:api": "npm --workspace @execsphere/api run dev",
+    "dev:worker": "npm --workspace @execsphere/worker run dev",
+    "dev:web": "npm --workspace @execsphere/web run dev",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/seed-dev-data.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "dompurify": "^3.4.11"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
